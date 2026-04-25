@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احبج فطومتي الحلوة ❤️</title>
+    <style>
+        body {
+            background-color: #1a0f12;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: #2a1b1f;
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+            width: 85%;
+            max-width: 380px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .img-frame {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 2px solid #ff69b444;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .text-box {
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid #ff69b4;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 45px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff1493;
+        }
+
+        .hidden { display: none; }
+
+        audio {
+            width: 100%;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="container">
+        <div class="img-frame"><img src="1.jpg"></div>
+        <div class="text-box">هلو فاطمة</div>
+        <button onclick="nextStep(2)">هلوو</button>
+    </div>
+
+    <div id="step2" class="container hidden">
+        <div class="img-frame"><img src="2.jpg"></div>
+        <div class="text-box">فاطمة عندي سؤال الججج</div>
+        <button onclick="nextStep(3)">شنو هو؟</button>
+    </div>
+
+    <div id="step3" class="container hidden">
+        <div class="img-frame"><img src="3.jpg"></div>
+        <div class="text-box">بس مستحي اسألجياه 😓</div>
+        <button onclick="nextStep(4)">اسألنيي</button>
+    </div>
+
+    <div id="step4" class="container hidden">
+        <div class="img-frame"><img src="4.jpg"></div>
+        <div class="text-box">تحبيني لو لااا؟</div> <button onclick="nextStep(5)">ها؟ 🤫</button>
+    </div>
+
+    <div id="step5" class="container hidden">
+        <div class="img-frame"><img src="5.jpg"></div>
+        <div class="text-box">شنو هاا 😠 تحبيني لو لا؟</div>
+        <button onclick="nextStep(6)">مدري</button>
+    </div>
+
+    <div id="step6" class="container hidden">
+        <div class="img-frame"><img src="6.jpg"></div>
+        <div class="text-box">اذا تحبيني دوسي على القلب 😉</div>
+        <button onclick="nextStep(7)" style="background:transparent; font-size: 75px; padding: 0;">❤️</button>
+    </div>
+
+    <div id="step7" class="container hidden">
+        <div class="text-box">كل سنه وانتِ وياي <br> واحبج اليوم وباجر وعكبة وطول العمر ❤️❤️🫂.</div>
+        <button onclick="nextStep(8)">اعشقج واحبج 😻❤️</button>
+    </div>
+
+    <div id="step8" class="container hidden">
+        <h3 style="color: #ff69b4;">أغنيتج المفضلة 🎵</h3>
+        <p>ذكرى - أنا خايف</p>
+        <audio id="mainAudio" controls>
+            <source src="music.mp3" type="audio/mpeg">
+            متصفحك لا يدعم الصوت.
+        </audio>
+        <br><br>
+        <button onclick="location.reload()">العودة للبداية ❤️</button>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.container').forEach(div => div.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+            
+            if(step === 8) {
+                document.getElementById('mainAudio').play();
+            }
+        }
+    </script>
+</body>
+</html>
